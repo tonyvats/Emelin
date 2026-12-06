@@ -1,6 +1,33 @@
 export const phoneDisplay = "+7 (926) 173-27-12";
 export const phoneTel = "+79261732712";
 export const vkUrl = "https://vk.ru/sergeyemelinofficial";
+// Telegram is reached through the phone number. Swap for https://t.me/<username>
+// once Sergey confirms his handle.
+export const telegramUrl = `https://t.me/${phoneTel}`;
+export const instagramUrl = "https://www.instagram.com/emelin_sergey/";
+
+export const contacts = [
+  {
+    id: "telegram",
+    title: "Telegram",
+    handle: phoneDisplay,
+    href: telegramUrl,
+  },
+  {
+    id: "vk",
+    title: "ВКонтакте",
+    handle: "vk.ru/sergeyemelinofficial",
+    href: vkUrl,
+  },
+  {
+    id: "instagram",
+    title: "Instagram",
+    handle: "@emelin_sergey",
+    href: instagramUrl,
+  },
+] as const;
+
+export type ContactId = (typeof contacts)[number]["id"];
 
 // Copy is written in Sergey's own voice. Only facts from his public page: name, phone, geography.
 export const headline =
@@ -145,7 +172,3 @@ export const formats = [
 }[];
 
 export type FormatId = (typeof formats)[number]["id"];
-
-export function formatTitle(id: string) {
-  return formats.find((item) => item.id === id)?.title ?? id;
-}

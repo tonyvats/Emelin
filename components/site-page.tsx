@@ -4,11 +4,10 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import Image from "next/image";
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ContactForm } from "@/components/contact-form";
+import { ContactLinks } from "@/components/contact-links";
 import { cn } from "@/lib/utils";
 import {
   footerNote,
-  formatTitle,
   formats,
   gallery,
   headline,
@@ -80,41 +79,9 @@ function Eyebrow({
   );
 }
 
-function draftFromSearch(search: string) {
-  const params = new URLSearchParams(search);
-  const one = (key: string) => params.get(key)?.trim() ?? "";
-  const name = one("name");
-  const phone = one("phone");
-  const date = one("date");
-  if (!name || !phone || !date) return null;
-  const city = one("city");
-  const note = one("note");
-  const format = one("format");
-  return [
-    "Здравствуйте! Хочу обсудить мероприятие.",
-    `Имя: ${name}`,
-    `Телефон: ${phone}`,
-    `Дата: ${date}`,
-    `Формат: ${format ? formatTitle(format) : "не выбран"}`,
-    city ? `Город: ${city}` : null,
-    note ? `Комментарий: ${note}` : null,
-  ]
-    .filter((line): line is string => Boolean(line))
-    .join("\n");
-}
-
 export function SitePage() {
-  const [formatId, setFormatId] = useState<FormatId>("svadba");
   const [activeFormat, setActiveFormat] = useState<FormatId>("svadba");
-  const [initialDraft, setInitialDraft] = useState<string | null>(null);
   const railRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const draft = draftFromSearch(window.location.search);
-    if (!draft) return;
-    setInitialDraft(draft);
-    document.getElementById("napisat")?.scrollIntoView();
-  }, []);
 
   // The photo next to the list follows the format that is closest to the centre of the screen.
   useEffect(() => {
@@ -367,7 +334,6 @@ export function SitePage() {
                       >
                         <a
                           href="#napisat"
-                          onClick={() => setFormatId(item.id)}
                           className="group grid gap-3 md:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)] md:items-baseline md:gap-8"
                         >
                           <h3
@@ -411,11 +377,7 @@ export function SitePage() {
 
         <section id="napisat" className="scroll-mt-20 pt-24 sm:pt-32">
           <div className="reveal mx-auto max-w-6xl px-4 sm:px-8">
-            <ContactForm
-              formatId={formatId}
-              onFormatChange={setFormatId}
-              initialDraft={initialDraft}
-            />
+            <ContactLinks />
           </div>
         </section>
       </main>
